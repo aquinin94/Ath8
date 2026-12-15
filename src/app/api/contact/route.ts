@@ -15,7 +15,7 @@ const contactSchema = z.object({
   correo: z.email().max(200),
   mensaje: z.string().trim().min(10).max(5000),
   // Honeypot: campo oculto que solo rellenan los bots.
-  website: z.string().max(0).optional(),
+  hp_check: z.string().max(0).optional(),
 });
 
 export async function POST(req: NextRequest) {

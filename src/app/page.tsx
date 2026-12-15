@@ -69,7 +69,7 @@ export default function HomePage() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypotRef.current?.value ?? "" }),
+        body: JSON.stringify({ ...values, hp_check: honeypotRef.current?.value ?? "" }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       toast.success("Message sent", {
@@ -365,9 +365,14 @@ export default function HomePage() {
               <input
                 ref={honeypotRef}
                 type="text"
-                name="website"
+                // Nombre sin significado para que el autocompletar del navegador
+                // (sobre todo en celular) no lo rellene y bloquee el envío.
+                name="hp_check"
+                id="hp_check"
                 tabIndex={-1}
                 autoComplete="off"
+                data-lpignore="true"
+                data-1p-ignore="true"
                 aria-hidden="true"
                 className="hidden"
               />

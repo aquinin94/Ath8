@@ -19,7 +19,13 @@ A **live stock** ticker under the header reflects changes from either channel in
 
 Next.js (App Router) + TypeScript, Tailwind CSS, shadcn/ui, Zod + React Hook Form. All state (`products`, `orders`, `sales`, `movements`) lives in memory via React Context — no backend or database. Prices in USD.
 
+## Production
+
+Live at **https://www.athl8nutrition.com** (Vercel, auto-deploys from `master`). The store, POS, admin and plan pages are currently hidden (redirect to home), and the contact form sends email via Hostinger SMTP. See **[DEPLOY.md](DEPLOY.md)** for hosting, DNS, email and environment variables.
+
 ## Run locally
+
+Requires Node.js 20.9+. Copy `.env.example` to `.env.local` and fill in `SMTP_PASS` to test the contact form.
 
 ```bash
 npm install

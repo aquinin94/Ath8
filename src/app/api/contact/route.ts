@@ -3,10 +3,11 @@ import nodemailer from "nodemailer";
 import { z } from "zod";
 
 // Envía el formulario "Send us a message" de la landing por SMTP al buzón
-// de ATHL8. Las credenciales viven solo en el servidor (.env.local):
-//   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
+// de ATHL8. Envía desde notify@athl8nutrition.com hacia hello@athl8nutrition.com.
+// Las credenciales viven solo en el servidor (.env.local / variables de Vercel):
+//   SMTP_HOST, SMTP_PORT, SMTP_USER (notify@...), SMTP_PASS (contraseña de notify@)
 //   CONTACT_TO   (opcional, por defecto hello@athl8nutrition.com)
-//   SMTP_FROM    (opcional, por defecto SMTP_USER)
+//   SMTP_FROM    (opcional, por defecto SMTP_USER; Hostinger exige que coincida)
 export const runtime = "nodejs";
 
 const contactSchema = z.object({
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const port = Number(SMTP_PORT ?? 465);
+  const port = Number(SMTP_PORT || 465);
   const transporter = nodemailer.createTransport({
     host: SMTP_HOST,
     port,
@@ -50,8 +51,8 @@ export async function POST(req: NextRequest) {
 
   try {
     await transporter.sendMail({
-      from: `"ATHL8 website" <${process.env.SMTP_FROM ?? SMTP_USER}>`,
-      to: process.env.CONTACT_TO ?? "hello@athl8nutrition.com",
+      from: `"ATHL8 website" <${process.env.SMTP_FROM || SMTP_USER}>`,
+      to: process.env.CONTACT_TO || "hello@athl8nutrition.com",
       replyTo: { name: nombre, address: correo },
       subject: `New message from ${nombre} (athl8nutrition.com)`,
       text: `Name: ${nombre}\nEmail: ${correo}\n\n${mensaje}`,

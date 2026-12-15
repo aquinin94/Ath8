@@ -44,7 +44,7 @@ const MILESTONES: Milestone[] = [
     emoji: "🚀",
     title: "Today",
     description:
-      "We keep building: the same product you see in this demo, ready to scale to more channels and locations.",
+      "We keep building: one inventory for every channel, ready to scale to more locations.",
   },
 ];
 

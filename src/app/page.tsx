@@ -60,12 +60,27 @@ export default function HomePage() {
     defaultValues: { nombre: "", correo: "", mensaje: "" },
   });
   const errors = form.formState.errors;
+  const isSending = form.formState.isSubmitting;
+  // Campo trampa invisible para bots (anti-spam).
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
-  function onSubmitContact(values: ContactFormValues) {
-    toast.success("Message sent (demo)", {
-      description: `Thanks ${values.nombre}, we'll get back to you at ${values.correo}.`,
-    });
-    form.reset();
+  async function onSubmitContact(values: ContactFormValues) {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website: honeypotRef.current?.value ?? "" }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      toast.success("Message sent", {
+        description: `Thanks ${values.nombre}, we'll get back to you at ${values.correo}.`,
+      });
+      form.reset();
+    } catch {
+      toast.error("We couldn't send your message", {
+        description: `Please try again or email us directly at ${EMAIL}.`,
+      });
+    }
   }
 
   return (
@@ -347,13 +362,19 @@ export default function HomePage() {
                   </p>
                 )}
               </div>
-              <Button type="submit" className="mt-1 gap-2">
-                Send message
+              <input
+                ref={honeypotRef}
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+              <Button type="submit" className="mt-1 gap-2" disabled={isSending}>
+                {isSending ? "Sending…" : "Send message"}
                 <ArrowRight className="size-4" />
               </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Demo without a backend — the message isn&apos;t sent anywhere.
-              </p>
             </form>
           </div>
         </section>

@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 
 interface CategoryCard {
   /** Nombre de la categorÃ­a tal como existe en el catÃ¡logo (filtro de /shop). */
@@ -42,7 +40,7 @@ const CATEGORIES: CategoryCard[] = [
 ];
 
 // "Shop by your goal": foto limpia arriba y nombre + descripciÃ³n abajo,
-// cada tarjeta enlaza a /shop ya filtrado. Va pegada a la franja de
+// solo informativa (sin enlace a la tienda ni al POS). Va pegada a la franja de
 // cifras bajo el hero, asÃ­ que se anima al entrar en viewport (no atada
 // al scroll) para que no arranque a medio aparecer si ya estÃ¡ a la vista.
 export function CategoriesSection() {
@@ -63,27 +61,23 @@ export function CategoriesSection() {
               transition={{ duration: 0.45, delay: i * 0.08 }}
               className="h-full"
             >
-              <Link
-                href={`/pos?category=${encodeURIComponent(item.category)}`}
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60"
-              >
+              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
                 <div className="relative aspect-4/3 overflow-hidden">
                   <Image
                     src={item.image.src}
                     alt={item.image.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover"
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-2 p-5">
-                  <h3 className="flex items-center justify-between gap-2 font-display text-xl font-extrabold tracking-tight uppercase">
+                  <h3 className="font-display text-xl font-extrabold tracking-tight uppercase">
                     {item.category}
-                    <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                 </div>
-              </Link>
+              </div>
             </motion.div>
           ))}
         </div>

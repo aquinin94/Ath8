@@ -735,9 +735,6 @@ export default function PlansPage() {
                 <CreditCard className="size-4" />
                 Pay with card · {formatMoney(firstBoxTotal)}
               </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Demo — no real payment is made.
-              </p>
             </CardContent>
           </Card>
         </div>

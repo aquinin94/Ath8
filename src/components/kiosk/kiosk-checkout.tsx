@@ -184,7 +184,7 @@ export function KioskCheckout({
       {/* Solo demo: no hay lector físico conectado todavía. */}
       {step.kind === "paying" && step.status === "waiting" && (
         <div className="flex items-center justify-center gap-3 border-t border-dashed border-border bg-muted/40 px-6 py-3 text-sm text-muted-foreground">
-          <span className="font-semibold tracking-wide uppercase">Demo reader</span>
+          <span className="font-semibold tracking-wide uppercase">Test reader</span>
           <Button variant="outline" size="sm" onClick={() => simulatedTerminal.simulateCardPresented(true)}>
             Simulate approved card
           </Button>

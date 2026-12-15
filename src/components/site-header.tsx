@@ -21,8 +21,7 @@ import { cn } from "@/lib/utils";
 // Nav del sitio de la empresa (marketing). Products / Schools & Teams /
 // Contact son anclas dentro de la home ("/#..."), así que funcionan igual
 // desde la home que desde otras páginas del sitio como /why-athl8.
-// Shop/Meal plans/POS/Admin (el demo funcional) no viven aquí; siguen
-// accesibles desde el footer.
+// La tienda, el POS y el admin ya no se enlazan desde el sitio público.
 const NAV = [
   { href: "/", label: "Home", icon: Home },
   { href: "/#products", label: "Products", icon: LayoutGrid },
@@ -49,10 +48,26 @@ export function SiteHeader() {
 
   function onNavClick(href: string, e: MouseEvent) {
     setMenuOpen(false);
-    // "Home" estando ya en la home: subir suave en vez de recargar.
-    if (href === "/" && pathname === "/") {
+    if (pathname !== "/") return;
+
+    // "Home" estando ya en la home: subir suave y limpiar el "#..." de la
+    // URL (si se queda "/#contact", el siguiente clic a Contact no hace nada).
+    if (href === "/") {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "/");
+      return;
+    }
+
+    // Anclas de la home ("/#contact", "/#products"...) estando ya en la
+    // home: hacemos el scroll nosotros. <Link> de Next no hace nada si la
+    // URL ya es la misma, y por eso el botón dejaba de funcionar.
+    if (href.startsWith("/#")) {
+      const target = document.getElementById(href.slice(2));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", href);
     }
   }
 
@@ -93,7 +108,7 @@ export function SiteHeader() {
             size="sm"
             className="gap-2"
             nativeButton={false}
-            render={<Link href="/#contact" />}
+            render={<Link href="/#contact" onClick={(e) => onNavClick("/#contact", e)} />}
           >
             Get in touch
             <ArrowRight className="size-4" aria-hidden />

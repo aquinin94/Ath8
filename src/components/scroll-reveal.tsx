@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 interface ScrollRevealProps {
@@ -16,7 +16,15 @@ interface ScrollRevealProps {
 // disparador de una sola vez.
 export function ScrollReveal({ children, className }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  // En el servidor no se sabe si el usuario tiene "reducir movimiento", así
+  // que el HTML inicial siempre trae la versión animada (opacity 0). Si el
+  // primer render del cliente fuera distinto, React no corrige esos estilos
+  // al hidratar y la sección (p. ej. Contact) se queda invisible. Por eso
+  // solo aplicamos la preferencia después de montar.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const prefersReduced = useReducedMotion();
+  const shouldReduceMotion = mounted && prefersReduced;
 
   const { scrollYProgress } = useScroll({
     target: ref,

@@ -37,6 +37,17 @@ const PACKS: Pack[] = [
   },
 ];
 
+// Baja con scroll suave al formulario sin dejar "#contact-form" en la URL
+// (si se queda el hash, un segundo clic ya no haría nada).
+function scrollToContactForm(e: React.MouseEvent<HTMLAnchorElement>) {
+  const target = document.getElementById("contact-form");
+  if (!target) return;
+  e.preventDefault();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  target.querySelector<HTMLInputElement>("#contact-nombre")?.focus({ preventScroll: true });
+}
+
 export function SchoolsTeamsSection() {
   return (
     <section id="schools-teams" className="scroll-mt-16 border-t border-border bg-muted/20 px-4 py-24">
@@ -73,15 +84,21 @@ export function SchoolsTeamsSection() {
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
           >
-            <div className="relative aspect-video w-full">
+            {/* La foto lleva al formulario "Send us a message" (#contact-form). */}
+            <a
+              href="#contact-form"
+              onClick={scrollToContactForm}
+              aria-label={`${pack.name}: send us a message`}
+              className="group relative block aspect-video w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
               <Image
                 src={pack.image.src}
                 alt={pack.image.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-            </div>
+            </a>
             <div className="flex flex-col gap-2 p-6">
               <h3 className="font-display text-xl font-extrabold tracking-tight uppercase">
                 {pack.name}

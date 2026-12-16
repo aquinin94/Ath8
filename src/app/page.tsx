@@ -312,8 +312,9 @@ export default function HomePage() {
             </div>
 
             <form
+              id="contact-form"
               onSubmit={form.handleSubmit(onSubmitContact)}
-              className="flex flex-col gap-3 rounded-2xl border bg-card p-8"
+              className="flex scroll-mt-24 flex-col gap-3 rounded-2xl border bg-card p-8"
             >
               <h2 className="text-2xl font-bold tracking-tight uppercase">Send us a message</h2>
               <div className="flex flex-col gap-1.5">
